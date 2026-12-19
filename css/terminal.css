@@ -1,0 +1,11 @@
+/* terminal.css: the terminal page: xterm fills the screen on the site's dark background (its colours are read from css/base.css by js/terminal.js) */
+
+html,body{height:100%;overflow:hidden}
+@supports (height:100dvh){html,body{height:100dvh}}   /* phones: the visible height, not the height behind the address bar */
+main,#terminal{height:100%}                            /* the fit addon sizes the terminal to this box */
+.xterm{padding:calc(10px + env(safe-area-inset-top,0px)) max(14px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px))}   /* padding on the terminal itself, which the fit addon subtracts; the insets keep it clear of a notch / home indicator */
+
+/* for keyboard and screen-reader visitors: a link out of the terminal, hidden until it gets focus */
+.skip{position:absolute;left:10px;top:10px;z-index:5;padding:8px 14px;border:1px solid var(--glow);border-radius:3px;
+  background:var(--bg);color:#fff;font:14px Arial,Helvetica,sans-serif;text-decoration:none;transform:translateY(-200%)}
+.skip:focus{transform:none}

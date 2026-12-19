@@ -1,0 +1,58 @@
+/* base.css: the marker font, design tokens (colours: edit here), reset, helpers, fallback for when the 3D library cannot load, lite mode, the phone notice */
+
+/* ---------- the handwriting font, self-hosted (Permanent Marker, Apache 2.0: see assets/fonts/). Only the Latin letters are included. ---------- */
+@font-face{font-family:'Permanent Marker';font-style:normal;font-weight:400;font-display:swap;src:url('../assets/fonts/permanent-marker-latin-400-normal.woff2') format('woff2')}
+
+/* ---------- design tokens (EDIT: colours) ---------- */
+:root{
+  color-scheme:dark;                   /* dark scrollbars and form controls, like the page */
+  --bg:#111;
+  --ink:#161616;
+  --mute:#2b2b2b;
+  --faint:#555;
+  --dim:rgba(255,255,255,.45);         /* small grey captions on the dark background (about 4.5:1 before the film grain) */
+  --marker:'Permanent Marker','Marker Felt','Comic Sans MS',cursive;   /* the handwriting font stack */
+  --sand:#e8e3d3;                      /* the warm light grey of the name, in sand and in plain text */
+  --glow:#26a0ff;                      /* the neon blue of hover highlights */
+  --bg-glow:radial-gradient(circle at center,#222 0%,#141414 50%,#090909 100%);   /* the lit-from-the-middle backdrop */
+  --paper-1:#ecebe8;
+  --nav-h:60px;                        /* height of the top bar: the contact page leaves this much room above its content */
+  --skull-size:min(860px,96vw,94vh);   /* skull canvas size; the strip's arrow is positioned from it, so keep it in one place */
+  --paper-shadow:drop-shadow(0 -2px 3px rgba(0,0,0,.6)) drop-shadow(0 -12px 20px rgba(0,0,0,.45)) drop-shadow(0 16px 24px rgba(0,0,0,.6));   /* layered: tight contact + soft spread */
+  --strip-shadow:drop-shadow(0 -2px 3px rgba(0,0,0,.6)) drop-shadow(0 -12px 20px rgba(0,0,0,.45));   /* the bottom strip: shadow only above it */
+  --photo-shadow:drop-shadow(0 2px 3px rgba(0,0,0,.35)) drop-shadow(0 22px 26px rgba(0,0,0,.38));   /* the About photo: follows its torn outline */
+  --cutout-shadow:drop-shadow(0 1px 1px rgba(0,0,0,.65)) drop-shadow(0 6px 8px rgba(0,0,0,.45));      /* the pasted crayon arrow */
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{background:var(--bg);overflow-x:hidden;font-family:Arial,Helvetica,sans-serif}
+.hint{color:var(--dim);font-size:11px;letter-spacing:2px;text-transform:uppercase}   /* small caption text */
+.backdrop{position:fixed;inset:0;z-index:0;background:var(--bg-glow)}   /* the lit-from-the-middle backdrop of the contact and projects pages */
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* fallback when the 3D library can't load (offline / blocked CDN): show the name as ordinary text instead of sand */
+html.no-3d #srName{position:relative;width:auto;height:auto;overflow:visible;clip:auto;white-space:normal;padding:38vh 4vw 0;text-align:center;color:var(--sand);font-size:clamp(48px,12vw,150px)}
+
+/* ---------- lite mode: js/utils.js adds html.lite on devices that probably struggle (see LITE there); the costliest visuals get cheaper ---------- */
+html.lite{--paper-shadow:drop-shadow(0 10px 16px rgba(0,0,0,.55))}                                        /* one shadow instead of three layered ones */
+html.lite #nav{background:rgba(14,14,16,.88);-webkit-backdrop-filter:none;backdrop-filter:none}           /* no live blur over the animated canvas */
+html.lite .fx::before{animation:none;will-change:auto}                                                    /* still grain, no moving layer */
+html.lite{--photo-shadow:drop-shadow(0 10px 14px rgba(0,0,0,.4));--strip-shadow:drop-shadow(0 -6px 10px rgba(0,0,0,.5));--cutout-shadow:drop-shadow(0 3px 4px rgba(0,0,0,.55))}   /* one shadow each instead of two */
+html.lite .scrap-title,html.lite .strip-text{filter:none}                                                  /* no shaky-ink displacement filter on the marker lettering */
+html.lite .cutout g{filter:none}                                                                            /* the arrow keeps its shape but drops its torn / crayon-grain filters (they are expensive to draw) */
+
+/* ---------- the phone notice: js/chrome.js adds it (texts: SITE.notice in js/config.js); this is the only place that decides what "phone-sized" means ----------
+   It is a torn scrap of paper in the middle of the screen, built from the same pieces as the Projects board (css/paper.css); the page behind is dimmed.
+   Shown on narrow screens, and on phones held sideways (short AND touch). */
+.notice{display:none}
+@media(max-width:700px),(max-height:500px) and (pointer:coarse){
+  .notice{display:flex;position:fixed;inset:0;z-index:40;overflow:auto;background:rgba(0,0,0,.62);
+    padding:max(14px,env(safe-area-inset-top,0px)) max(14px,env(safe-area-inset-right,0px)) max(14px,env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px))}
+  .notice-sheet{position:relative;margin:auto;width:min(100%,520px);min-height:min(72vh,72svh);display:flex;flex-direction:column;justify-content:center;   /* margin:auto centres it, and still lets a too-tall sheet scroll */
+    padding:58px clamp(14px,5vw,34px);color:var(--ink);filter:var(--paper-shadow);transform:rotate(-.6deg)}                                              /* the shadow follows the ragged outline */
+  .notice .copy{position:relative;z-index:1}
+  .notice .scrap-title{margin-bottom:0;font-size:clamp(28px,8.6vw,46px)}
+  .notice .note{max-width:none;margin-top:18px;font-size:clamp(15px,4.2vw,18px)}
+  .notice-close{background:transparent;cursor:pointer;margin-top:26px}
+  .notice-close::after{content:none}                          /* (the arrow that other .cta buttons carry does not fit "Got it") */
+  .notice-close:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+}

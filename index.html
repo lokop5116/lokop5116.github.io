@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Project map and editing guide: see README.md. Text content comes from js/config.js. -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Small site telling you a bit more about myself">
+<meta name="theme-color" content="#111">
+<meta name="color-scheme" content="dark">
+<!-- social previews: crawlers don't run scripts, so `node tools/sync-meta.js` keeps these in line with the configs (see README) -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="lakshya-sharma.dev">
+<meta property="og:description" content="Small site telling you a bit more about myself">
+<link rel="canonical" href="https://lakshya-sharma.is-a.dev/">
+<meta property="og:url" content="https://lakshya-sharma.is-a.dev/">
+<meta property="og:site_name" content="lakshya-sharma.dev">
+<meta property="og:image" content="https://lakshya-sharma.is-a.dev/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Lakshya Sharma">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="lakshya-sharma.dev">
+<meta name="twitter:description" content="Small site telling you a bit more about myself">
+<meta name="twitter:image" content="https://lakshya-sharma.is-a.dev/assets/og-image.png">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">   <!-- Safari and older browsers do not use SVG icons -->
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/permanent-marker-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>   <!-- the marker font (self-hosted; @font-face is in css/base.css) -->
+<title>lakshya-sharma.dev</title><!-- fallback for crawlers; the tab title is set from SITE.title -->
+
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/nav.css">
+<link rel="stylesheet" href="css/hero.css">
+<link rel="stylesheet" href="css/paper.css">
+<link rel="stylesheet" href="css/about.css">
+<link rel="stylesheet" href="css/effects.css">
+<link rel="stylesheet" href="css/skull.css">
+<link rel="stylesheet" href="css/strip.css">
+
+<!-- Plain (non-module) deferred scripts run in this order after the page is parsed, and also work when index.html is opened from disk.
+     The small local scripts that fill in the page come first, so the text shows up without waiting for the 3D library. -->
+<script defer src="js/config.js"></script>
+<script defer src="js/utils.js"></script>
+<script defer src="js/chrome.js"></script>
+<script defer src="js/site.js"></script>
+<script defer src="vendor/three.min.js"></script>   <!-- three.js r128, self-hosted (MIT) -->
+<script defer src="js/sand-core.js"></script>
+<script defer src="js/sand.js"></script>
+<script defer src="js/skull.js"></script>
+<script defer src="js/nav-sand.js"></script>
+<script defer src="js/main.js"></script>
+</head>
+<body>
+<noscript><p style="position:relative;z-index:30;padding:80px 4vw;color:#fff">This site needs JavaScript to run.</p></noscript>
+
+<header id="nav">
+  <a id="brand" href="#"></a>
+  <nav class="links" id="navLinks"></nav>
+</header>
+
+<div id="sandWorld"><canvas id="sand" aria-hidden="true"></canvas></div>
+
+<div class="fx" aria-hidden="true"></div>
+
+<main>
+  <section id="hero">
+    <h1 class="sr-only" id="srName"></h1><!-- the visible name is drawn as sand on the canvas -->
+    <div class="hint" id="heroHint"></div>
+  </section>
+
+  <section id="about">
+    <div class="tear-rim" id="tearRim" aria-hidden="true"></div>
+    <div class="tear-paper" id="tearPaper" aria-hidden="true"></div>
+    <div class="card">
+      <div class="photo-frame" id="photoFrame">   <!-- the photo on a scrap of torn paper: the ragged outlines are CSS clip-paths set from js/chrome.js (tearPhoto); the picture file itself is never changed -->
+        <div class="tear-rim" aria-hidden="true"></div>
+        <img class="photo" id="aboutPhoto" src="assets/placeholder-photo.svg" width="400" height="500" alt="" loading="lazy" decoding="async">   <!-- src and alt come from SITE.about (this is the placeholder) -->
+      </div>
+      <div class="copy">
+        <div class="eyebrow" id="aboutLabel"></div>
+        <div id="aboutText"></div>
+        <small id="aboutStatus"></small>
+      </div>
+    </div>
+  </section>
+
+  <section id="skullBoard">
+    <a id="skullLink" href="#">
+      <canvas id="skull" aria-hidden="true"></canvas>   <!-- the link around it is named by SITE.skull.label -->
+    </a>
+  </section>
+
+  <div class="strip-wrap">
+    <a class="strip" id="ctaLink" href="#">
+      <span class="tear-rim" id="stripRim" aria-hidden="true"></span>
+      <span class="tear-paper" id="stripPaper" aria-hidden="true"></span>
+      <span class="strip-copy">
+        <span class="strip-text" id="ctaLabel"></span>
+        <span class="strip-hint" id="ctaHint"></span>
+      </span>
+    </a>
+    <svg class="cutout" viewBox="0 0 280 440" aria-hidden="true">
+      <defs>
+        <path id="arrow" d="M170 430A400 400 0 0 0 62 70M75.4 114L62 70L106 83.4"/>   <!-- one circular arc (constant curvature) + arrowhead, tip at (62,70) -->
+        <!-- two different tears: the pale rim and the paper itself (big slow wobble + fine fibres) -->
+        <filter id="tearRimA" filterUnits="userSpaceOnUse" x="-60" y="-60" width="400" height="560"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="2" seed="7" result="a"/><feDisplacementMap in="SourceGraphic" in2="a" scale="16" result="b"/><feTurbulence type="fractalNoise" baseFrequency=".35" numOctaves="2" seed="3" result="c"/><feDisplacementMap in="b" in2="c" scale="6"/></filter>
+        <filter id="tearPaperA" filterUnits="userSpaceOnUse" x="-60" y="-60" width="400" height="560"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="2" seed="21" result="a"/><feDisplacementMap in="SourceGraphic" in2="a" scale="16" result="b"/><feTurbulence type="fractalNoise" baseFrequency=".35" numOctaves="2" seed="9" result="c"/><feDisplacementMap in="b" in2="c" scale="5"/></filter>
+        <!-- crayon: wobbly edge, and a grain mask that leaves tiny paper-coloured gaps in the wax -->
+        <filter id="crayon" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse" x="-60" y="-60" width="400" height="560"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="5" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="5" result="s"/><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="11" result="g"/><feColorMatrix in="g" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -10 0 0 0 6.4" result="m"/><feComposite in="s" in2="m" operator="in"/></filter>
+      </defs>
+      <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <g filter="url(#tearRimA)" stroke="#fbfaf6" stroke-width="92"><use href="#arrow"/></g>
+        <g filter="url(#tearPaperA)" stroke="#eeeae0" stroke-width="80"><use href="#arrow"/></g>
+        <g filter="url(#crayon)" stroke="#16130f" stroke-width="24"><use href="#arrow"/></g>
+        <g filter="url(#crayon)" stroke="#16130f" stroke-width="11" opacity=".8" transform="translate(2 -1)"><use href="#arrow"/></g>   <!-- second pass: wax built up in places -->
+      </g>
+    </svg>
+    <!-- shaky-ink filter for the marker lettering -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <filter id="rough" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="5"/></filter>
+    </svg>
+  </div>
+</main>
+
+</body>
+</html>

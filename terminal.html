@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Terminal page. Its texts come from SITE.terminal in js/config.js; project map and editing guide: see README.md. -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="The terminal of Lakshya Sharma">
+<meta name="theme-color" content="#111">
+<meta name="color-scheme" content="dark">
+<!-- social previews: crawlers don't run scripts, so `node tools/sync-meta.js` keeps these in line with the configs (see README) -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Terminal · lakshya-sharma.dev">
+<meta property="og:description" content="The terminal of Lakshya Sharma">
+<link rel="canonical" href="https://lakshya-sharma.is-a.dev/terminal.html">
+<meta property="og:url" content="https://lakshya-sharma.is-a.dev/terminal.html">
+<meta property="og:site_name" content="lakshya-sharma.dev">
+<meta property="og:image" content="https://lakshya-sharma.is-a.dev/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Lakshya Sharma">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Terminal · lakshya-sharma.dev">
+<meta name="twitter:description" content="The terminal of Lakshya Sharma">
+<meta name="twitter:image" content="https://lakshya-sharma.is-a.dev/assets/og-image.png">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">   <!-- Safari and older browsers do not use SVG icons -->
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<title>Terminal · lakshya-sharma.dev</title><!-- fallback for crawlers; the tab title is set from the configs -->
+
+<link rel="stylesheet" href="vendor/xterm.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/paper.css">   <!-- only for the phone notice (torn paper) -->
+<link rel="stylesheet" href="css/terminal.css">
+
+<!-- Plain deferred scripts, run in this order: the terminal library first, then the configs and helpers, then the page -->
+<script defer src="vendor/xterm.js"></script>   <!-- xterm.js 5.3.0 and its fit addon 0.8.0, self-hosted (MIT) -->
+<script defer src="vendor/xterm-addon-fit.js"></script>
+<script defer src="js/config.js"></script>
+<script defer src="js/utils.js"></script>
+<script defer src="js/chrome.js"></script>
+<script defer src="js/terminal.js"></script>
+</head>
+<body>
+<noscript><p style="position:relative;z-index:30;padding:80px 4vw;color:#fff">This site needs JavaScript to run.</p></noscript>
+
+<a class="skip" id="skipLink" href="index.html"></a>   <!-- text from SITE.terminal.skipLabel -->
+
+<main>
+  <h1 class="sr-only" id="pageTitle"></h1>
+  <p class="sr-only" id="srHelp"></p>   <!-- text from SITE.terminal.srHelp -->
+  <div id="terminal"></div>
+</main>
+
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Temporary page: replace the contents of <main> when the projects are ready. Project map and editing guide: see README.md. -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Projects by Lakshya Sharma">
+<meta name="theme-color" content="#111">
+<meta name="color-scheme" content="dark">
+<!-- social previews: crawlers don't run scripts, so `node tools/sync-meta.js` keeps these in line with the configs -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Projects · lakshya-sharma.dev">
+<meta property="og:description" content="Projects by Lakshya Sharma">
+<link rel="canonical" href="https://lakshya-sharma.is-a.dev/projects.html">
+<meta property="og:url" content="https://lakshya-sharma.is-a.dev/projects.html">
+<meta property="og:site_name" content="lakshya-sharma.dev">
+<meta property="og:image" content="https://lakshya-sharma.is-a.dev/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Lakshya Sharma">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Projects · lakshya-sharma.dev">
+<meta name="twitter:description" content="Projects by Lakshya Sharma">
+<meta name="twitter:image" content="https://lakshya-sharma.is-a.dev/assets/og-image.png">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">   <!-- Safari and older browsers do not use SVG icons -->
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/permanent-marker-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>   <!-- the marker font (self-hosted; @font-face is in css/base.css) -->
+<title>Projects · lakshya-sharma.dev</title><!-- fallback for crawlers; the tab title is set from the configs -->
+
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/nav.css">
+<link rel="stylesheet" href="css/paper.css">
+<link rel="stylesheet" href="css/effects.css">
+<link rel="stylesheet" href="css/projects.css">
+
+<!-- Plain deferred scripts, run in this order (no 3D library needed on this page) -->
+<script defer src="js/config.js"></script>
+<script defer src="js/utils.js"></script>
+<script defer src="js/chrome.js"></script>
+<script defer src="js/nav-sand.js"></script>
+<script defer src="js/projects.js"></script>
+</head>
+<body>
+<noscript><p style="position:relative;z-index:30;padding:80px 4vw;color:#fff">This site needs JavaScript to run.</p></noscript>
+
+<header id="nav">
+  <a id="brand" href="index.html"></a>
+  <nav class="links" id="navLinks"></nav>
+</header>
+
+<div class="backdrop" aria-hidden="true"></div>
+<div class="fx" aria-hidden="true"></div>
+
+<main id="projects">
+  <section class="board">
+    <div class="tear-rim" id="boardRim" aria-hidden="true"></div>
+    <div class="tear-paper" id="boardPaper" aria-hidden="true"></div>
+    <div class="copy">
+      <div class="tape" aria-hidden="true"></div>
+      <p class="eyebrow" id="projectsLabel"></p>
+      <h1 class="scrap-title" id="projectsHeading"></h1>
+      <p class="note" id="projectsNote"></p>
+      <p class="handle" id="projectsHandle" hidden></p>
+      <a class="cta" id="projectsLink" hidden></a>
+    </div>
+  </section>
+</main>
+
+<!-- shaky-ink filter for the marker lettering -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="rough" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="5"/></filter>
+</svg>
+
+</body>
+</html>

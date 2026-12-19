@@ -1,0 +1,92 @@
+/* contact.css: the contact page: a big rotary dial jutting out of the left edge, the platform's logo in the middle,
+   and its details on a torn scrap of paper at the right edge */
+
+/* ---------- layout: [ dial | logo | card ]; on narrow screens the dial and logo share a row, the card goes below ---------- */
+#contact{--dial-r:min(42vh,52vw);   /* the dial's radius: everything on the dial scales from this. It may be taller than the screen: the top and bottom are simply cropped */
+  --card-w:clamp(380px,34vw,560px);   /* the widest the paper card gets */
+  position:relative;z-index:2;min-height:100vh;min-height:100svh;overflow:hidden;padding-top:var(--nav-h);
+  display:grid;grid-template-columns:calc(var(--dial-r)*1.1) minmax(150px,1fr) minmax(0,var(--card-w));align-items:center;column-gap:clamp(24px,2.6vw,52px)}
+.dial-wrap{position:relative;align-self:stretch}
+#dial{position:absolute;top:50%;left:calc(var(--dial-r)*-1.1);width:calc(var(--dial-r)*2.2);height:calc(var(--dial-r)*2.2);transform:translateY(-50%);   /* centred on the page's left edge, and vertically on the space below the top bar; the left half is clipped by #contact */
+  pointer-events:none;                  /* only the holes take the pointer (see .hit), so a swipe on the rest of the dial's square still scrolls the page */
+  touch-action:none;user-select:none;-webkit-user-select:none}   /* touch-action is inherited by the holes inside: dragging one turns the dial instead of scrolling */
+#dial::before{content:"";position:absolute;inset:.9%;border-radius:50%;box-shadow:14px 0 30px rgba(0,0,0,.7)}   /* the housing's shadow: a static circle, because a filter on the turning svg is repainted every frame */
+.layer{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}   /* only the holes take the pointer (see .hit) */
+#finger{will-change:transform}   /* its own layer: turning it never repaints the SVG */
+
+/* ---------- the dial: matte black, aged sand-coloured metal, dull brass, like the rest of the page (blue is kept for touch) ---------- */
+.numplate{stroke:rgba(0,0,0,.85);stroke-width:1.5}
+.ticks{fill:none;stroke:rgba(222,214,196,.26);stroke-width:.5}
+.plate{stroke:rgba(222,214,196,.3);stroke-width:.5}                       /* the cover */
+.plate-lit{fill:none;stroke:rgba(222,214,196,.42);stroke-width:1.1}       /* its chamfered rim: a light edge... */
+.plate-dark{fill:none;stroke:rgba(0,0,0,.5);stroke-width:1.4}             /* ...and a dark one inside it */
+.plate-line{fill:none;stroke:rgba(222,214,196,.13);stroke-width:.4}       /* engraved rings */
+.hub{stroke:rgba(222,214,196,.2);stroke-width:.6}
+.hub-ring{fill:none;stroke:rgba(0,0,0,.6);stroke-width:1}
+
+.hole{cursor:grab;outline:none}
+.hole.empty{cursor:default;pointer-events:none}   /* a hole with no platform: just part of the dial */
+.hole .hit{fill:transparent;pointer-events:all}
+.hole .bevel-out{fill:none;stroke:rgba(222,214,196,.26);stroke-width:.7}  /* the hole through the cover: a light outer edge, a dark wall, a light inner lip */
+.hole .bevel-in{fill:none;stroke:rgba(0,0,0,.75);stroke-width:1.5}
+.hole .hole-shade{fill:url(#holeShade);pointer-events:none}               /* the wall darkens the logo's edge: it sits below the cover */
+.hole .rim{fill:none;stroke:rgba(222,214,196,.55);stroke-width:.6;transition:stroke .15s,stroke-width .15s,filter .15s}
+.hole .logo{color:#e8e2d2;fill:currentColor;opacity:.92;pointer-events:none;transition:color .15s}   /* sits on the plate under the cover, and turns with it */
+.hole:hover .rim,.hole:focus-visible .rim,.hole.is-active .rim{stroke:var(--glow);stroke-width:1.1;filter:drop-shadow(0 0 2.5px var(--glow))}
+.hole:hover .logo,.hole:focus-visible .logo,.hole.is-active .logo{color:var(--glow)}
+#dial.is-dragging .hole{cursor:grabbing}
+
+.target{position:absolute;border:1.5px dashed var(--glow);border-radius:50%;transform:translate(-50%,-50%);opacity:.9;pointer-events:none;
+  animation:pulse 1.8s ease-in-out infinite}   /* where a hole has to go; a plain div, so the pulse is a compositor-only opacity fade */
+#dial.at-stop .target{border-style:solid;border-width:2px;opacity:1;animation:none;box-shadow:0 0 12px var(--glow)}
+@keyframes pulse{50%{opacity:.3}}
+
+/* ---------- the logo in the middle of the page ---------- */
+.center{position:relative;display:grid;place-items:center;align-self:stretch;min-width:0;container-type:inline-size}   /* stretch: the sand logo may use the row's whole height as well as its width */
+#logoSand{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none}   /* bigger than the logo: scattered grains need room to fly */
+@container (max-width:110px){#logoSand{display:none!important}}   /* no room: hide it */
+
+/* ---------- right side: prompt, then the platform on a scrap of torn paper, flush with the screen's right edge ---------- */
+.stage{min-width:0}
+.prompt{white-space:pre-line;margin-bottom:28px;padding-right:4vw;color:var(--dim);
+  font:400 clamp(26px,3.4vw,46px)/1.2 var(--marker)}
+.stage .hint{margin-top:28px;padding-right:4vw}
+
+.detail{container-type:inline-size;position:relative;margin-right:-16px;padding:44px calc(clamp(20px,3vw,40px) + 8px) 44px clamp(38px,5vw,64px);color:var(--ink);   /* -16px: the tilt (and the little overshoot while sliding in) must never leave a gap at the screen edge; more room on the left for the torn edge */
+  filter:var(--paper-shadow);transform:rotate(-.6deg)}
+.detail[hidden]{display:none}
+.detail .tear-rim{inset:-14px 0 -14px -14px}   /* the pale rim also sticks out on the left, where this piece is torn too */
+.detail .tear-paper::after{background:   /* it also curls away from the viewer along the torn left edge */
+  linear-gradient(to right,rgba(0,0,0,.22),transparent 34px),
+  linear-gradient(to bottom,rgba(0,0,0,.22),transparent 34px,transparent calc(100% - 34px),rgba(0,0,0,.24))}
+.detail.slip{animation:slip .75s linear}   /* a new scrap slides in from the right edge each time. No fill-mode: it ends on the card's normal style, and a filled animation would keep the shadow re-rendering forever */
+@keyframes slip{   /* starts just off the right edge of the screen, glides in, nudges a little past its place and settles */
+  from{transform:translateX(calc(100% + 80px)) rotate(4deg);animation-timing-function:cubic-bezier(.16,.8,.3,1)}
+  72%{transform:translateX(-6px) rotate(-1.2deg);animation-timing-function:ease-in-out}   /* only 6px: any more would leave a gap at the screen edge */
+  to{transform:rotate(-.6deg)}
+}
+
+.detail .scrap-title{font-size:clamp(30px,6vw,64px);font-size:clamp(30px,12cqw,64px)}   /* the first line is for browsers without container-query units (Chrome < 105, Safari < 16, Firefox < 110): they drop the second */   /* scales with the card's width (the other rules for the card's text are in paper.css) */
+
+/* ---------- sound on / off ---------- */
+.sound{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:6px 0;background:none;border:0;cursor:pointer;
+  color:var(--dim);font:inherit;font-size:11px;letter-spacing:2px;text-transform:uppercase;transition:color .15s}
+.sound svg{width:16px;height:16px}
+.sound:hover,.sound:focus-visible{color:rgba(255,255,255,.7)}
+.sound:focus-visible{outline:2px solid rgba(255,255,255,.7);outline-offset:3px;border-radius:3px}   /* keyboard focus must be easy to see */
+.sound .slash{display:none}
+.sound.is-off .waves{display:none}
+.sound.is-off .slash{display:inline}
+
+@media(prefers-reduced-motion:reduce){
+  .detail.slip,.target{animation:none}
+}
+
+/* ---------- narrower screens (tablets, phones): the logo sits to the right of the dial, the card goes below, still flush with the right edge ---------- */
+@media(max-width:1100px){
+  #contact{--dial-r:min(32vh,50vw);grid-template-columns:minmax(0,1fr);row-gap:20px;padding:calc(var(--nav-h) + 24px) 0 48px;align-items:start}
+  .dial-wrap{grid-area:1/1;align-self:start;height:calc(var(--dial-r)*2.2)}
+  #dial{top:0;transform:none}
+  .center{grid-area:1/1;justify-self:end;align-self:stretch;width:calc(100% - var(--dial-r)*1.1 - 4vw);pointer-events:none}
+  .stage{grid-area:2/1;justify-self:end;width:100%;max-width:var(--card-w);padding-left:6vw}
+}

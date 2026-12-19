@@ -1,0 +1,31 @@
+/* strip.css: the torn paper strip at the bottom with the handwritten call to action and the pasted crayon arrow */
+
+/* ---------- bottom of the page: a torn strip of paper (only its top edge is torn; it runs to the end of the page) ---------- */
+.strip-wrap{position:relative;z-index:2;
+  --jd:calc(var(--skull-size)*.15 + 6vh + 14px);   /* --jd = how far the skull's jaw sits above the strip */
+  --ah:calc(var(--jd)*2.44);                       /* --ah = arrow height: half of its length lies on the strip, the other half reaches the jaw */
+  --tipx:.36}                                      /* --tipx = how far right of centre the arrow's tip lands, as a fraction of the skull size */
+.strip{position:relative;display:block;text-decoration:none;color:#1d1b18;
+  padding:90px max(8vw,env(safe-area-inset-right,0px)) calc(64px + env(safe-area-inset-bottom,0px)) max(22vw,env(safe-area-inset-left,0px));   /* the insets: notch (sideways) and home indicator (bottom) */
+  filter:var(--strip-shadow)}   /* shadow only above: nothing below the strip (lighter in lite mode: see base.css) */
+.strip .tear-rim{inset:-14px 0 0}
+.strip-copy{position:relative;display:flex;flex-direction:column;gap:14px;width:min(100%,38vw)}   /* left of the arrow's base */
+.strip-text{display:block;transform:rotate(-2deg);transform-origin:left bottom;filter:url(#rough);   /* marker lettering, with slightly shaky ink edges */
+  font:400 clamp(34px,5.4vw,84px)/1.05 var(--marker)}
+.strip-hint{display:block;transform:rotate(1deg);font:400 clamp(15px,1.6vw,22px)/1.1 var(--marker);color:#6a665c}
+
+/* the arrow: drawn with a thick black crayon on a scrap of paper, then torn out along its edges and pasted on (SVG, see markup).
+   viewBox 280x440: the tip is at (62,70), so it is placed to land on the right side of the jaw; its lower half rests on the strip.
+   Where the numbers below come from:  .636 = 280/440 (width / height of the viewBox) · .159 = 70/440 (how far the tip is below the top) ·
+   .1406 ≈ 62/440 (how far the tip is right of the left edge, as a share of the height) · 2.44 ≈ 1/.409, where .409 is the share of the arrow's height
+   that sits above the strip (its drawn length is 360 of the 440 units and half of that reaches up to the jaw: .5 × 360/440). */
+.cutout{position:absolute;z-index:3;pointer-events:none;overflow:visible;width:calc(var(--ah)*.636);height:var(--ah);
+  top:calc(var(--jd)*-1 - var(--ah)*.159);left:calc(50% + var(--skull-size)*var(--tipx) - var(--ah)*.1406);
+  filter:var(--cutout-shadow)}
+
+@media(max-width:700px){
+  .strip-wrap{--tipx:.14}
+  .strip{padding:calc(var(--ah)*.5 + 28px) max(6vw,env(safe-area-inset-right,0px)) calc(44px + env(safe-area-inset-bottom,0px)) max(6vw,env(safe-area-inset-left,0px))}
+  .strip-copy{width:100%;align-items:center;text-align:center}
+  .strip-text{transform-origin:center bottom}
+}

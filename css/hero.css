@@ -1,0 +1,7 @@
+/* hero.css: the fixed background (sand canvas) and the first screen */
+
+/* ---------- hero: fixed sand canvas behind the scrolling boards ---------- */
+#sandWorld{position:fixed;inset:0;z-index:0;background:var(--bg-glow)}
+#sand{position:absolute;inset:0;width:100%;height:100%;display:block}   /* the sand fills the fixed background */
+#hero{position:relative;height:100vh;height:100svh;z-index:1;pointer-events:none}   /* svh: the visible height on phones (100vh is the height behind the address bar) */
+#hero .hint{position:absolute;left:50%;bottom:40px;transform:translateX(-50%);white-space:nowrap}

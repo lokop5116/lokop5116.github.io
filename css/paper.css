@@ -1,0 +1,21 @@
+/* paper.css: the torn-paper pieces (pale rim + paper) used by the About board, the bottom strip and the contact card; the torn outlines are set from js/chrome.js */
+
+.tear-rim{position:absolute;inset:-14px 0;background:linear-gradient(#fffefb,#ebe8de)}                                    /* pale, fibrous rim of the tear (outline set from JS) */
+.tear-paper{position:absolute;inset:0;background:var(--paper-1) url('../assets/paper.jpg') 0 0/962px 732px repeat}   /* crumpled-paper tile, mirrored so it repeats seamlessly (outline set from JS) */
+.tear-paper::after{content:"";position:absolute;inset:0;   /* the paper darkens and curls away from the viewer towards the torn edges */
+  background:linear-gradient(to bottom,rgba(0,0,0,.22),transparent 34px,transparent calc(100% - 34px),rgba(0,0,0,.24))}
+
+/* text on paper, shared by the About board and the contact card */
+.eyebrow{margin-bottom:22px;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--faint)}
+.copy{padding:clamp(24px,3vw,44px);border-radius:6px;background:rgba(248,246,241,.9);box-shadow:0 14px 40px -22px rgba(0,0,0,.4)} /* solid-ish panel keeps text legible over the crumpled paper */
+.detail .copy,.board .copy{position:relative;z-index:1}   /* the text panel sits above the torn paper of the contact card and the projects scrap */
+.scrap-title{margin:0 0 14px;transform:rotate(-1.5deg);transform-origin:left bottom;filter:url(#rough);   /* marker headline with shaky ink edges (needs the #rough filter in the page) */
+  font-family:var(--marker);font-weight:400;line-height:1.05;overflow-wrap:anywhere}
+.handle{transform:rotate(.6deg);font:400 clamp(17px,1.9vw,24px)/1.25 var(--marker);color:#6a665c;overflow-wrap:anywhere}
+.note{max-width:430px;margin-top:22px;font-size:clamp(16px,1.6vw,19px);line-height:1.65;color:var(--mute)}
+.cta{display:inline-block;margin-top:28px;padding:10px 20px;border:2px solid var(--ink);border-radius:3px;transform:rotate(-1deg);
+  color:var(--ink);text-decoration:none;font:400 clamp(16px,1.7vw,22px)/1.2 var(--marker);
+  transition:background .15s,color .15s}
+.cta::after{content:" →"}
+.cta:hover,.cta:focus-visible{background:var(--ink);color:var(--paper-1)}
+.handle[hidden],.cta[hidden]{display:none}

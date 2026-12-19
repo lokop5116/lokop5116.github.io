@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Ways to get in touch with Lakshya Sharma">
+<meta name="theme-color" content="#111">
+<meta name="color-scheme" content="dark">
+<!-- social previews: crawlers don't run scripts, so `node tools/sync-meta.js` keeps these in line with the configs -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Contact · lakshya-sharma.dev">
+<meta property="og:description" content="Ways to get in touch with Lakshya Sharma">
+<link rel="canonical" href="https://lakshya-sharma.is-a.dev/contact.html">
+<meta property="og:url" content="https://lakshya-sharma.is-a.dev/contact.html">
+<meta property="og:site_name" content="lakshya-sharma.dev">
+<meta property="og:image" content="https://lakshya-sharma.is-a.dev/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Lakshya Sharma">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Contact · lakshya-sharma.dev">
+<meta name="twitter:description" content="Ways to get in touch with Lakshya Sharma">
+<meta name="twitter:image" content="https://lakshya-sharma.is-a.dev/assets/og-image.png">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">   <!-- Safari and older browsers do not use SVG icons -->
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/permanent-marker-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>   <!-- the marker font (self-hosted; @font-face is in css/base.css) -->
+<title>Contact · lakshya-sharma.dev</title><!-- fallback for crawlers; the tab title is set from the configs -->
+
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/nav.css">
+<link rel="stylesheet" href="css/paper.css">
+<link rel="stylesheet" href="css/effects.css">
+<link rel="stylesheet" href="css/contact.css">
+
+<!-- Plain deferred scripts, run in this order (no 3D library needed on this page) -->
+<script defer src="js/config.js"></script>
+<script defer src="js/contact-icons.js"></script>
+<script defer src="js/utils.js"></script>
+<script defer src="js/chrome.js"></script>
+<script defer src="js/nav-sand.js"></script>
+<script defer src="js/contact-sound.js"></script>
+<script defer src="js/sand-core.js"></script>
+<script defer src="js/logo-sand.js"></script>
+<script defer src="js/contact.js"></script>
+</head>
+<body>
+<noscript><p style="position:relative;z-index:30;padding:80px 4vw;color:#fff">This site needs JavaScript to run.</p></noscript>
+
+<header id="nav">
+  <a id="brand" href="index.html"></a>
+  <nav class="links" id="navLinks"></nav>
+</header>
+
+<div class="backdrop" aria-hidden="true"></div>
+<div class="fx" aria-hidden="true"></div>
+
+<main id="contact">
+  <h1 class="sr-only" id="pageTitle"></h1>   <!-- the page's heading for screen readers; the dial is its visual headline -->
+
+  <!-- Right half of a rotary dial; its centre sits on the left edge of the screen. 100 units = the dial's radius.
+       Three stacked, identical SVGs so that turning the plate is a cheap compositor-only rotation of the middle one:
+       back (housing, number plate, screws) · finger plate (turns, and carries the logos) · front (finger stop, gloss, hub).
+       Holes, logos, tick marks and the stop's position are set up by js/contact.js. -->
+  <div class="dial-wrap">
+    <div id="dial" role="group">   <!-- its aria-label comes from SITE.contact.labels.dial -->
+
+      <svg class="layer" viewBox="-110 -110 220 220" aria-hidden="true">
+        <defs>
+          <radialGradient id="housingGrad" cx="30%" cy="26%" r="95%"><stop offset="0" stop-color="#2d2b2d"/><stop offset=".42" stop-color="#171618"/><stop offset="1" stop-color="#080709"/></radialGradient>
+          <linearGradient id="bevelGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3e9d4" stop-opacity=".34"/><stop offset=".5" stop-color="#f3e9d4" stop-opacity=".03"/><stop offset="1" stop-color="#000" stop-opacity=".7"/></linearGradient>
+          <linearGradient id="glossGrad" gradientUnits="userSpaceOnUse" x1="0" y1="-104" x2="86" y2="-58"><stop offset="0" stop-color="#f3e9d4" stop-opacity=".28"/><stop offset="1" stop-color="#f3e9d4" stop-opacity="0"/></linearGradient>
+          <radialGradient id="numGrad"><stop offset="0" stop-color="#171517"/><stop offset=".8" stop-color="#0c0b0c"/><stop offset="1" stop-color="#050405"/></radialGradient>
+          <radialGradient id="plateShadow"><stop offset=".84" stop-color="#000" stop-opacity="0"/><stop offset=".895" stop-color="#000" stop-opacity=".65"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+          <radialGradient id="coverGrad"><stop offset="0" stop-color="#242225"/><stop offset=".7" stop-color="#1c1b1d"/><stop offset=".94" stop-color="#272527"/><stop offset="1" stop-color="#322f30"/></radialGradient>
+          <radialGradient id="holeShade"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".62" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".62"/></radialGradient>
+          <radialGradient id="hubGrad" cx="38%" cy="34%" r="75%"><stop offset="0" stop-color="#4d4a45"/><stop offset=".55" stop-color="#232220"/><stop offset="1" stop-color="#0d0c0c"/></radialGradient>
+          <linearGradient id="armGrad" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5a564e"/><stop offset=".4" stop-color="#c9c1af"/><stop offset="1" stop-color="#6a655a"/></linearGradient>
+          <radialGradient id="screwGrad" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#c4ad7c"/><stop offset="1" stop-color="#4e4129"/></radialGradient>
+          <pattern id="grit" patternUnits="userSpaceOnUse" width="40" height="40"><image id="gritImg" width="40" height="40"/></pattern>   <!-- fine sand-blasted speckle, drawn by js/contact.js -->
+          <pattern id="paperTex" patternUnits="userSpaceOnUse" width="48" height="36"><image href="assets/paper.jpg" width="48" height="36" preserveAspectRatio="none"/></pattern>   <!-- the same crumpled paper as the details card -->
+          <g id="screw">
+            <circle r="3.7" fill="url(#screwGrad)" stroke="#000" stroke-opacity=".7" stroke-width=".6"/>
+            <path d="M-2.3 0H2.3M0 -2.3V2.3" stroke="#1a160f" stroke-width=".85" stroke-linecap="round"/>
+          </g>
+        </defs>
+        <circle class="housing" r="108" fill="url(#housingGrad)"/>
+        <circle r="108" fill="url(#grit)" opacity=".5"/>                                <!-- matte, slightly rough: a bakelite housing -->
+        <circle r="107" fill="none" stroke="url(#bevelGrad)" stroke-width="1.6"/>
+        <circle r="103" fill="none" stroke="#f3e9d4" stroke-opacity=".05" stroke-width=".8"/>
+        <circle r="98.5" fill="none" stroke="#000" stroke-opacity=".55" stroke-width="1"/>
+        <path d="M0 -104A104 104 0 0 1 85.2 -59.7" fill="none" stroke="url(#glossGrad)" stroke-width="2.4" stroke-linecap="round"/>   <!-- light catching the housing -->
+        <g id="housingScratches"></g>
+        <use href="#screw" transform="rotate(330) translate(0 -99.5)"/>
+        <use href="#screw" transform="rotate(90) translate(0 -99.5)"/>
+        <use href="#screw" transform="rotate(210) translate(0 -99.5)"/>
+        <circle class="numplate" r="92" fill="url(#numGrad)"/>                    <!-- the dark ring around the cover -->
+        <circle r="96" fill="url(#plateShadow)"/>                                   <!-- the shadow the cover casts on it -->
+        <path id="ticks" class="ticks"/>                                            <!-- the scale around the edge -->
+      </svg>
+
+      <svg class="layer" id="finger" viewBox="-110 -110 220 220">                    <!-- turns when you drag a hole -->
+        <circle r="84.8" fill="#0a090a"/>                                           <!-- the plate beneath the cover: the logos sit on it -->
+        <path id="plate" class="plate" fill="url(#coverGrad)" fill-rule="evenodd"/> <!-- the COVER: a plate with a hole over each logo -->
+        <path id="plateGrit" fill="url(#grit)" fill-rule="evenodd" opacity=".6"/>
+        <circle class="plate-lit" r="85.3"/>
+        <circle class="plate-dark" r="83.4"/>
+        <circle class="plate-line" r="80"/>
+        <circle class="plate-line" r="34"/>
+        <g id="scratches"></g>
+        <g id="rivets">                                                             <!-- three rivets hold the cover down, between the holes -->
+          <circle r="1.9" fill="url(#screwGrad)" stroke="#000" stroke-opacity=".55" stroke-width=".4" transform="rotate(73) translate(0 -79.4)"/>
+          <circle r="1.9" fill="url(#screwGrad)" stroke="#000" stroke-opacity=".55" stroke-width=".4" transform="rotate(193) translate(0 -79.4)"/>
+          <circle r="1.9" fill="url(#screwGrad)" stroke="#000" stroke-opacity=".55" stroke-width=".4" transform="rotate(313) translate(0 -79.4)"/>
+        </g>
+        <g id="holes"></g>
+      </svg>
+
+      <svg class="layer" viewBox="-110 -110 220 220" aria-hidden="true">
+        <path d="M-42 -72A83 83 0 0 1 20 -80" fill="none" stroke="#f3e9d4" stroke-opacity=".07" stroke-width="3.2" stroke-linecap="round"/>   <!-- a faint sheen on the cover (does not turn with it) -->
+        <g id="stopArm">                                                            <!-- the finger stop, drawn pointing at 12 o'clock; js/contact.js turns it into place -->
+          <path d="M-2.2 -92.8L5.6 -92.8L5.6 -80.5Q5.4 -75.2 .8 -74.6Q-2.6 -75 -2.6 -79.4Z" fill="#000" fill-opacity=".55"/>
+          <path d="M-3.4 -99L3.4 -99L3.4 -86Q3.2 -79.4 -.6 -78.6Q-3.4 -79 -3.4 -83Z" fill="url(#armGrad)" stroke="#000" stroke-opacity=".55" stroke-width=".5"/>
+          <circle cx="0" cy="-94.5" r="1.5" fill="url(#screwGrad)" stroke="#000" stroke-opacity=".6" stroke-width=".3"/>
+        </g>
+        <circle r="24" fill="#000" fill-opacity=".4"/>
+        <circle class="hub" r="22" fill="url(#hubGrad)"/>
+        <circle r="22" fill="url(#grit)" opacity=".5"/>
+        <circle class="hub-ring" r="19.4"/>
+        <circle r="16" fill="url(#paperTex)"/>                                       <!-- the number card in the middle: a scrap of the same paper -->
+        <circle r="16" fill="#e9e3d0" opacity=".5"/>
+        <circle r="16" fill="none" stroke="#4a463b" stroke-width=".7"/>
+        <circle r="13.2" fill="none" stroke="#6b6554" stroke-width=".35" stroke-opacity=".8"/>
+        <path d="M-7 -5.6Q-3 -6.7 1 -5.5T8 -5.7M-5 -1.8Q0 -2.9 4 -1.7T9 -1.9M-6 2Q-1 .9 3.5 2.1T7.5 1.9M-4 5.7Q0 4.7 2.5 5.7T5 5.5" fill="none" stroke="#25231f" stroke-opacity=".78" stroke-width="1.05" stroke-linecap="round"/>   <!-- written in marker -->
+        <circle r="2.6" fill="url(#screwGrad)" stroke="#000" stroke-opacity=".6" stroke-width=".4"/>
+      </svg>
+
+      <div id="target" class="target"></div>     <!-- dashed ring where a hole has to land -->
+    </div>
+  </div>
+
+  <!-- the logo of the platform that was dialled last, built from sand (js/logo-sand.js) -->
+  <div class="center" id="center" aria-hidden="true">
+    <canvas id="logoSand"></canvas>
+  </div>
+
+  <div class="stage">
+    <p class="prompt" id="stagePrompt"></p>
+
+    <div id="detailLive" aria-live="polite" aria-atomic="true">   <!-- only the platform card is announced when it changes, not the prompt or the sound button -->
+    <article class="detail" id="detail" hidden>
+      <div class="tear-rim" id="detailRim" aria-hidden="true"></div>
+      <div class="tear-paper" id="detailPaper" aria-hidden="true"></div>
+      <div class="copy">
+        <p class="eyebrow" id="detailEyebrow"></p>
+        <h2 class="scrap-title" id="detailName"></h2>
+        <p class="handle" id="detailHandle"></p>
+        <p class="note" id="detailNote"></p>
+        <a class="cta" id="detailLink"></a>
+      </div>
+    </article>
+    </div>
+
+    <p class="hint" id="dialHint"></p>
+    <button class="sound" id="soundToggle" type="button" aria-pressed="true">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M3 9v6h4l5 4V5L7 9H3z" fill="currentColor"/>
+        <g class="waves" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M16 8.5a5 5 0 0 1 0 7"/><path d="M18.8 5.8a9 9 0 0 1 0 12.4"/></g>
+        <path class="slash" d="M4 4l16 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <span></span>
+    </button>
+  </div>
+
+</main>
+
+<!-- shaky-ink filter for the marker lettering -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="rough" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="5"/></filter>
+</svg>
+
+</body>
+</html>

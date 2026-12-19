@@ -1,0 +1,9 @@
+/* skull.css: the skull section */
+
+/* ---------- skull board ---------- */
+#skullBoard{position:relative;z-index:2;min-height:100vh;min-height:100svh;background:transparent;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;padding:12vh 4vw 6vh;gap:10px}
+#skullLink{position:relative;display:block;width:var(--skull-size);aspect-ratio:1/1;cursor:grab;user-select:none;
+  -webkit-user-drag:none;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;-webkit-touch-callout:none}   /* (the -webkit- ones: iOS Safari, so a long press does not select it) */
+#skullLink.is-dragging{cursor:grabbing}
+#skull{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y} /* pan-y: horizontal drags rotate, vertical swipes still scroll */

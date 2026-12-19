@@ -1,0 +1,17 @@
+/* projects.css: the temporary projects page: one scrap of torn paper with hazard tape, on the same backdrop as the contact page.
+   The torn outlines are set from js/chrome.js (see js/projects.js); the paper pieces, the text styles (.eyebrow, .copy, .scrap-title, .handle, .note, .cta) and .backdrop come from paper.css / base.css. */
+
+#projects{position:relative;z-index:2;min-height:100vh;min-height:100svh;display:flex;align-items:center;justify-content:center;
+  padding:calc(var(--nav-h) + 6vh) 6vw 8vh}
+
+.board{position:relative;width:min(640px,100%);padding:56px clamp(24px,5vw,56px);color:var(--ink);
+  filter:var(--paper-shadow);transform:rotate(-.6deg)}   /* the shadow follows the ragged outline, so the scrap floats above the background */
+
+/* hazard tape across the top of the text panel: dull brass and black, like the rest of the page's metal */
+.tape{position:absolute;left:-18px;right:-18px;top:-12px;height:22px;transform:rotate(1.3deg);
+  background:repeating-linear-gradient(-45deg,#161616 0 12px,#c9b27a 12px 24px);
+  box-shadow:0 2px 6px rgba(0,0,0,.35),inset 0 0 0 1px rgba(0,0,0,.4);opacity:.92}
+
+.board .scrap-title{margin-top:6px;font-size:clamp(34px,9vw,64px)}
+.board .handle{margin-top:22px}
+.board .handle + .cta{margin-top:14px}
